@@ -7,129 +7,72 @@
     <h1>Qual é o seu mood de hoje?</h1>
 
     <p class="descricao">
-        Da passarela ao seu cantinho favorito: encontre histórias que combinam com você.
+        Da passarela ao seu cantinho favorito, escolha uma categoria
+        e descubra novas histórias.
     </p>
-
-    <div class="categorias">
-
+    <div class="lista-categorias">
         <% categorias.forEach(cat => { %>
+            <a
+                href="/categoria/<%= cat.id %>"
+                class="card-categoria <%= categoriaSelecionada && categoriaSelecionada.id === cat.id ? 'selecionada' : '' %>"
+            >
+                <h3><%= cat.nome %></h3>
 
-            <a href="/categoria/<%= cat.id %>"
-               class="categoria-card <%= Number(categoriaSelecionada.id) === Number(cat.id) ? 'selecionada' : '' %>">
-
-                <h2><%= cat.nome %></h2>
-
-                <p><%= cat.descricao || 'Descubra histórias desta categoria.' %></p>
-
-                <small><%= cat.total_publicacoes %> histórias</small>
-
+                <p>
+                    <%= cat.total_publicacoes || 0 %> histórias
+                </p>
             </a>
-
         <% }) %>
 
     </div>
 
+</section>
+
+<% if (categoriaSelecionada) { %>
     <section class="publicacoes-categoria">
 
         <h2>Um toque de <%= categoriaSelecionada.nome %></h2>
 
         <p>
-            <%= publicacoes.length %> histórias selecionadas •
-            Categoria: <%= categoriaSelecionada.nome %>
+            <%= publicacoes.length %> histórias selecionadas
         </p>
+        
 
-        <div class="noticias-categoria">
-
-            <% if (publicacoes.length > 0) { %>
-
+        <% if (publicacoes.length > 0) { %>
+            <div class="lista-publicacoes">
                 <% publicacoes.forEach(publicacao => { %>
-
-                    <article>
-
-                        <% if (publicacao.imagem) { %>
-                            <img src="/imagem/<%= publicacao.imagem %>"
-                                 alt="<%= publicacao.titulo %>">
-                        <% } %>
-
-                        <small><%= categoriaSelecionada.nome %></small>
-
+                    <article class="card-publicacao">
                         <h3><%= publicacao.titulo %></h3>
-
+                        <% if (publicacao.imagem) { %>
+                            <img
+                                src="/imagem/<%= publicacao.imagem %>"
+                                alt="<%= publicacao.titulo %>"
+                            >
+                        <% } %>
+                        
                         <p><%= publicacao.conteudo %></p>
-
-                        <small>Por <%= publicacao.autor %></small>
-
-                        <div class="curtidas">
-
-                            <button
-                                type="button"
-                                class="btn-curtir <%= publicacao.usuario_curtiu ? 'curtido' : '' %>"
-                                data-id="<%= publicacao.id %>">
-
-                                ♥
-                            </button>
-
-                            <span class="total-curtidas">
-                                <%= publicacao.total_curtidas %>
-                            </span>
-
-                        </div>
-
+                        <p>
+                            Por <%= publicacao.autor %>
+                        </p>
                     </article>
 
                 <% }) %>
-
-            <% } else { %>
-
-                <p>Nenhuma publicação encontrada nesta categoria.</p>
-
-            <% } %>
-
-        </div>
-
+            </div>
+        <% } else { %>
+            <p>
+                Ainda não existem publicações nesta categoria.
+            </p>
+        <% } %>
     </section>
 
-    <p class="mensagem-final">
-        Você viu toda a seleção. Que tal descobrir outro universo?
-    </p>
+<% } else { %>
 
-</section>
-
-<script>
-
-document.querySelectorAll('.btn-curtir').forEach(botao => {
-
-    botao.addEventListener('click', async () => {
-
-        const id = botao.dataset.id;
-
-        try {
-
-            const resposta = await fetch(`/publicacoes/${id}/curtir`, {
-                method: 'POST'
-            });
-
-            const dados = await resposta.json();
-
-            if (!resposta.ok) {
-                alert(dados.mensagem);
-                return;
-            }
-
-            botao.classList.toggle('curtido', dados.curtida);
-
-            botao.nextElementSibling.textContent = dados.total;
-
-        } catch (erro) {
-
-            console.error('Erro ao curtir:', erro);
-
-        }
-
-    });
-
-});
-
-</script>
+    <section class="publicacoes-categoria">
+        <h2>Escolha sua categoria favorita!</h2>
+        <p>
+            Clique em uma das categorias acima para descobrir as publicações.
+        </p>
+    </section>
+<% } %>
 
 <%- include('partials/footer') %>

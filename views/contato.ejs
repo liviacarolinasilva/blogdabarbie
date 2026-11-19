@@ -1,41 +1,102 @@
+
 <%- include('partials/header') %>
 
-    <p id="rosa">Vamos conversar?</p>
-    <h1>Boas ideias começam com um oi.</h1>
-    <p>Uma sugestão, uma parceria ou um elogio? Nossa equipe gostaria de ouvir você.</p>
+<p id="rosa">Vamos conversar?</p>
 
-    <div id="contato">
-        <div id="formulario-contato">
-            <h1>Sua mensagem para a equipe</h1>
-            <form id="form-contato" action="/contato" method="POST">
-                <div class="campo">
-                    <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" placeholder="Como podemos chamar você" required>
-                </div>
-                <div class="campo">
-                    <label for="email">E-mail para resposta</label>
-                    <input type="email" id="email" name="email" placeholder="voce@gmail.com" required>
-                </div>
-                <div class="campo largo">
-                    <label for="assunto">Assunto</label>
-                    <input type="text" id="assunto" name="assunto" placeholder="Sugestão de pauta" required>
-                </div>
-                <div class="campo largo">
-                    <label for="mensagem">Mensagem</label>
-                    <textarea id="mensagem" name="mensagem" placeholder="Oi, equipe! Temos uma ideia para compartilhar..." required></textarea>
-                </div>
-                <button type="submit" id="rosa">Enviar</button>
-            </form>
-            <p>Para a equipe editorial♡</p>
-        </div>
-        <div id="texto-contato">
-            <p id="rosa">barbie@example.com</p>
-            <p>Use este espaço para pensar em pautas, colaborações e ideias para o blog.</p>
-            <h6 id="rosa"> Precisa de acolhimento?</h6>
-            <p>Se uma publicação incomodou você, use a área de denúncias.</p>
-            <a id="rosa" href="/denuncias">Ir para denúncias→</a>
+<h1>Boas ideias começam com um oi.</h1>
 
-        </div>
+<p>
+    Uma sugestão, uma parceria ou um elogio?
+    Nossa equipe gostaria de ouvir você.
+</p>
+
+<div id="contato">
+
+    <div id="formulario-contato">
+
+        <h1>Sua mensagem para a equipe</h1>
+
+        <form id="form-contato" action="/contato" method="POST">
+
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Como podemos chamar você"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail para resposta</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="voce@gmail.com"
+                    required
+                >
+            </div>
+
+            <div class="campo largo">
+                <label for="assunto">Assunto</label>
+                <input
+                    type="text"
+                    id="assunto"
+                    name="assunto"
+                    placeholder="Sugestão de pauta"
+                    required
+                >
+            </div>
+
+            <div class="campo largo">
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                    id="mensagem"
+                    name="mensagem"
+                    placeholder="Oi, equipe! Temos uma ideia para compartilhar..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" id="rosa">Enviar</button>
+
+        </form>
+
+        <% if (mensagemSucesso) { %>
+            <p id="rosa"><%= mensagemSucesso %></p>
+        <% } %>
+
+        <% if (mensagemErro) { %>
+            <p id="rosa"><%= mensagemErro %></p>
+        <% } %>
+
+        <p>Para a equipe editorial ♡</p>
+
     </div>
+
+    <div id="texto-contato">
+
+        <p id="rosa">barbie@example.com</p>
+
+        <p>
+            Use este espaço para pensar em pautas,
+            colaborações e ideias para o blog.
+        </p>
+
+        <h6 id="rosa">Precisa de acolhimento?</h6>
+
+        <p>
+            Se uma publicação incomodou você,
+            use a área de denúncias.
+        </p>
+
+        <a id="rosa" href="/denuncias">Ir para denúncias →</a>
+
+    </div>
+
+</div>
 
 <%- include('partials/footer') %>
