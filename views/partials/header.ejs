@@ -7,20 +7,22 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/imagem/logobarbie.jpg">
 </head>
-
 <body>
 <header>
     <p>Um universo de possibilidades. Um estilo que é só seu.</p>
 </header>
-
 <nav id="cabecalho">
     <% if (usuario) { %>
-        <a href="/categoria">Categorias</a>
+        <a href="/home">Início</a>
+        <a href="/categorias">Categorias</a>
         <a href="/midias">Mídias</a>
+        <a href="/conteudos">Moda e beleza</a>
         <a href="/contato">Contato</a>
+        <a href="/denuncias">Denúncias</a>
         <a href="/logout">Sair</a>
+    <% } else { %>
+        <a href="/">Início</a>
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Cadastrar</a>
     <% } %>
 </nav>
-
-
-

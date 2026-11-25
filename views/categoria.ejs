@@ -1,78 +1,35 @@
 <%- include('partials/header') %>
-
 <section class="categoria">
-
-    <p class="subtitulo">ESCOLHA SEU PRÓXIMO CAPÍTULO</p>
-
-    <h1>Qual é o seu mood de hoje?</h1>
-
-    <p class="descricao">
-        Da passarela ao seu cantinho favorito, escolha uma categoria
-        e descubra novas histórias.
-    </p>
-    <div class="lista-categorias">
+    <p class="subtitulo">EXPLORE POR ASSUNTO</p>
+    <h1><%= categoriaSelecionada ? categoriaSelecionada.nome : 'Escolha sua categoria favorita' %></h1>
+    <p class="descricao">Encontre inspirações de moda, beleza e estilo.</p>
+    <div class="categorias">
         <% categorias.forEach(cat => { %>
-            <a
-                href="/categoria/<%= cat.id %>"
-                class="card-categoria <%= categoriaSelecionada && categoriaSelecionada.id === cat.id ? 'selecionada' : '' %>"
-            >
-                <h3><%= cat.nome %></h3>
-
-                <p>
-                    <%= cat.total_publicacoes || 0 %> histórias
-                </p>
+            <a href="/categoria/<%= cat.id %>" class="categoria-card <%= categoriaSelecionada && Number(categoriaSelecionada.id) === Number(cat.id) ? 'selecionada' : '' %>">
+                <h2><%= cat.nome %></h2>
+                <p><%= cat.descricao || 'Inspirações selecionadas para você.' %></p>
+                <small><%= cat.total_midias %> imagens</small>
             </a>
         <% }) %>
-
     </div>
-
+    <% if (categoriaSelecionada) { %>
+        <section class="publicacoes-categoria">
+            <h2>Inspirações de <%= categoriaSelecionada.nome %></h2>
+            <p><%= midias.length %> imagens encontradas</p>
+            <% if (midias.length) { %>
+                <div class="galeria">
+                    <% midias.forEach(midia => { %>
+                        <article class="card-midia">
+                            <div class="imagem"><img src="<%= /^https?:\/\//i.test(midia.url) ? midia.url : '/imagem/' + midia.url %>" alt="<%= midia.legenda || 'Imagem de inspiração' %>"></div>
+                            <h2><%= midia.legenda || 'Inspiração para você' %></h2>
+                            <% if (midia.tags) { %><p class="tags-midia"><%= midia.tags %></p><% } %>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p>Ainda não há imagens nesta categoria.</p>
+            <% } %>
+        </section>
+    <% } %>
 </section>
-
-<% if (categoriaSelecionada) { %>
-    <section class="publicacoes-categoria">
-
-        <h2>Um toque de <%= categoriaSelecionada.nome %></h2>
-
-        <p>
-            <%= publicacoes.length %> histórias selecionadas
-        </p>
-        
-
-        <% if (publicacoes.length > 0) { %>
-            <div class="lista-publicacoes">
-                <% publicacoes.forEach(publicacao => { %>
-                    <article class="card-publicacao">
-                        <h3><%= publicacao.titulo %></h3>
-                        <% if (publicacao.imagem) { %>
-                            <img
-                                src="/imagem/<%= publicacao.imagem %>"
-                                alt="<%= publicacao.titulo %>"
-                            >
-                        <% } %>
-                        
-                        <p><%= publicacao.conteudo %></p>
-                        <p>
-                            Por <%= publicacao.autor %>
-                        </p>
-                    </article>
-
-                <% }) %>
-            </div>
-        <% } else { %>
-            <p>
-                Ainda não existem publicações nesta categoria.
-            </p>
-        <% } %>
-    </section>
-
-<% } else { %>
-
-    <section class="publicacoes-categoria">
-        <h2>Escolha sua categoria favorita!</h2>
-        <p>
-            Clique em uma das categorias acima para descobrir as publicações.
-        </p>
-    </section>
-<% } %>
-
 <%- include('partials/footer') %>

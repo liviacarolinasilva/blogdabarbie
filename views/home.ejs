@@ -1,10 +1,13 @@
 <%- include('partials/header') %>
-
 <main class="home">
-    <h1>Bem-vinda ao Blog da Barbie!</h1>
-    <p>Seu universo feminino começa aqui.</p>
+    <p class="subtitulo">SEU ESPAÇO DE INSPIRAÇÃO</p>
+    <h1>Bem-vinda, <%= usuario.nome %>!</h1>
+    <p>Moda, beleza, criatividade e ideias para expressar seu próprio estilo.</p>
     <h2>Explore nosso universo</h2>
-    <p>Descubra categorias, mídias e conteúdos feitos para você.</p>
+    <div class="home-links">
+        <a href="/midias">Conhecer as mídias</a>
+        <a href="/categorias">Explorar categorias</a>
+        <a href="/conteudos">Ler conteúdos de moda e beleza</a>
+    </div>
 </main>
-
 <%- include('partials/footer') %>

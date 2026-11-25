@@ -1,27 +1,26 @@
 <%- include('partials/header') %>
-
-    <p id="rosa">Cuidar também é fazer parte</p>
-    <h6>Sua voz merece ser ouvida</h6>
-    <p>Ajude a manter nosso universo acolhedor. Conte o que aconteceu, com calma e no seu tempo.</p>
-    <div id="denuncias">
-        <div id="denuncias-form">
-            <h1>Registrar uma denúncia</h1>
-            <form id="form-denuncias">
-                <label for="publicacao">Publicação relacionada</label><br>
-                <input type="text" id="publicacao" placeholder="Publicação relacionada" required/><br>
-                <textarea id="denuncias-texterea" name="mensagem" placeholder="">Conte o seu relato</textarea><br>
-                <button type="submit" id="rosa">Enviar</button>
-            </form>
-        </div>
-        <div id="acolhimento">
-            <h1>Um espaço bonito começa com respeito.</h1>
-            <p>Ofensas, exposição de dados pessoais e uso indevido de imagens não combinam com a nossa comunidade.</p>
-            <ol>
-                <li>Descreva a situação de forma objetiva.</li>
-                <li>Acompanhe o status nesta página.</li>
-                <li>Denunciar não abre uma conversa pública.</li>
-            </ol>
-        </div>
+<p id="rosa">Cuidar também é fazer parte</p>
+<h1>Sua voz merece ser ouvida</h1>
+<p>Ajude a manter nosso espaço acolhedor. Conte o que aconteceu de forma objetiva.</p>
+<div id="denuncias">
+    <div id="denuncias-form">
+        <h2>Registrar uma denúncia</h2>
+        <form id="form-denuncias" action="/denuncias" method="POST">
+            <label for="motivo">Descreva o motivo</label>
+            <textarea id="denuncias-texterea" name="motivo" maxlength="255" placeholder="Conte o que aconteceu..." required></textarea>
+            <button type="submit" id="rosa">Enviar</button>
+        </form>
+        <% if (mensagem) { %><p class="mensagem-sucesso"><%= mensagem %></p><% } %>
+        <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
     </div>
-
+    <div id="acolhimento">
+        <h2>Um espaço bonito começa com respeito.</h2>
+        <p>Ofensas, exposição de dados pessoais e uso indevido de imagens não combinam com a nossa comunidade.</p>
+        <ol>
+            <li>Descreva a situação de forma objetiva.</li>
+            <li>A denúncia será registrada para análise.</li>
+            <li>As informações não serão exibidas publicamente.</li>
+        </ol>
+    </div>
+</div>
 <%- include('partials/footer') %>

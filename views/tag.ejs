@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="midias">
+    <p class="subtitulo">FILTRO POR TAG</p>
+    <h1>Inspirações: #<%= tagSelecionada.nome %></h1>
+    <p class="descricao"><a href="/midias">Voltar para todas as imagens</a></p>
+    <% if (midias.length) { %>
+        <div class="galeria">
+            <% midias.forEach(midia => { %>
+                <article class="card-midia">
+                    <div class="imagem"><img src="<%= /^https?:\/\//i.test(midia.url) ? midia.url : '/imagem/' + midia.url %>" alt="<%= midia.legenda || 'Imagem de inspiração' %>"></div>
+                    <h2><%= midia.legenda || 'Inspiração para você' %></h2>
+                </article>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p class="aviso">Nenhuma imagem foi associada a esta tag.</p>
+    <% } %>
+</section>
+<%- include('partials/footer') %>

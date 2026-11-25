@@ -1,79 +1,42 @@
 <%- include('partials/header') %>
+<section class="midias">
+    <p class="subtitulo">NOSSAS MÍDIAS COLETIVAS</p>
+    <h1>Inspiração em cada enquadramento.</h1>
+    <p class="descricao">Imagens, referências e detalhes que inspiram nosso universo.</p>
 
-    <section class="midias">
-        <p class="subtitulo">NOSSO MOODBOARD COLETIVO</p>
+    <% if (categorias.length) { %>
+        <div class="filtros-moodboard">
+            <strong>Filtrar por categoria:</strong>
+            <% categorias.forEach(categoria => { %>
+                <a href="/categoria/<%= categoria.id %>"><%= categoria.nome %></a>
+            <% }) %>
+        </div>
+    <% } %>
 
-        <h1>Inspiração em cada enquadramento.</h1>
+    <% if (tags.length) { %>
+        <div class="filtros-moodboard">
+            <strong>Tags:</strong>
+            <% tags.forEach(tag => { %>
+                <a href="/tag/<%= tag.id %>">#<%= tag.nome %></a>
+            <% }) %>
+        </div>
+    <% } %>
 
-        <p class="descricao">Fotos, vídeos e detalhes que dão vida às histórias do blog.</p>
-
+    <% if (midias.length) { %>
         <div class="galeria">
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia1.jpg" alt="Barbie usando roupa rosa">
-                </div>
-
-                <h2>Cabelo amarrado com xuxinha pink para dias de sol.</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Rosa não é só uma cor. É uma atitude. →</a>
-            </div>
-
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia2.jpg" alt="Acessórios rosas">
-                </div>
-
-                <h2>Acessórios rosa é um charme extra!</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Detalhes que roubam a cena →</a>
-            </div>
-
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia3.jpg" alt="Barbie em um cenário rosa">
-                </div>
-
-                <h2>Beijinhos.</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Rosa não é só uma cor. É uma atitude. →</a>
-            </div>
-
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia4.jpg" alt="Barbie em uma loja de flores">
-                </div>
-
-                <h2>Flores me inspiram.</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Flores, moda e mil ideias →</a>
-
-            </div>
-
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia5.jpg" alt="Mesa com produtos de beleza">
-                </div>
-
-                <h2>Meu ritual de brilho da manhã.</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Seu glow, suas regras →</a>
-            </div>
-
-            <div class="card-midia">
-                <div class="imagem">
-                    <img src="/imagem/midia6.jpg" alt="Espaço para novas ideias">
-                </div>
-
-                <h2>Um espaço feito para novas ideias.</h2>
-                <small>NA PUBLICAÇÃO</small>
-                <a href="#">Um cantinho para criar →</a>
-            </div>
+            <% midias.forEach(midia => { %>
+                <article class="card-midia">
+                    <div class="imagem">
+                        <img src="<%= /^https?:\/\//i.test(midia.url) ? midia.url : '/imagem/' + midia.url %>" alt="<%= midia.legenda || 'Imagem de inspiração' %>">
+                    </div>
+                    <h2><%= midia.legenda || 'Inspiração para você' %></h2>
+                    <% if (midia.categorias) { %><small><%= midia.categorias %></small><% } %>
+                    <% if (midia.tags) { %><p class="tags-midia"><%= midia.tags %></p><% } %>
+                </article>
+            <% }) %>
         </div>
-
-        <div class="aviso">
-            ✿ Cada mídia faz parte de uma publicação. Abra a história para conhecer
-            o contexto e participar da conversa.
-        </div>
-    </section>
-
+    <% } else { %>
+        <p class="aviso">Ainda não há imagens cadastradas no moodboard. Execute o arquivo blog.sql para inserir as imagens iniciais.</p>
+    <% } %>
+</section>
 <%- include('partials/footer') %>
